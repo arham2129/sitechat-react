@@ -39,6 +39,7 @@ export function createSseParser(onMessage: (message: SseMessage) => void) {
 
   return {
     push(chunk: string) {
+      if (!chunk) return;
       const text = pendingCR && chunk.startsWith('\n') ? chunk.slice(1) : chunk;
       pendingCR = chunk.endsWith('\r');
       buffer += text;

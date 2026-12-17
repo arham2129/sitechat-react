@@ -63,3 +63,9 @@ describe('readSse', () => {
     expect(messages).toEqual([token('café')]);
   });
 });
+
+it('preserves a split CRLF across empty chunks', () => {
+  expect(parse(['data: a\r', '', '\ndata: b\n\n'])).toEqual([
+    { event: 'message', data: 'a\nb' },
+  ]);
+});
