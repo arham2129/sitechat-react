@@ -1,5 +1,7 @@
 # SiteChat
 
+[Try the offline demo](https://arham2129.github.io/sitechat-react/) · Enter **aibitsoft.com** and ask about its services. This independent demo simulates crawling and answers from bundled examples. No live AI service is connected.
+
 Crawl a website, then ask it questions. Answers stream in token by token, come only from the crawled pages, and list their sources. When the pages do not cover a question, SiteChat refuses and shows the site's contact details instead of guessing.
 
 This repository is the React frontend. The backend (Python FastAPI: crawler, hybrid retrieval, LLM with refusal) is a separate service. The frontend also ships a **mock mode**, built from 20 real pages of aibitsoft.com, that runs with no backend and no internet.
