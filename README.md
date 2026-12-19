@@ -16,10 +16,10 @@ All 6 states at three widths (18 captures) are in [`docs/screenshots/`](docs/scr
 
 ## Run it
 
-Needs Node 20.19+ or 22.12+ (Vite 8).
+Use Node.js 24 LTS (24.15.0 or newer in the 24.x series). The locked test dependencies require a newer runtime than Vite alone.
 
 ```bash
-npm i
+npm ci
 npm run dev          # http://localhost:5173, mock mode by default
 ```
 
@@ -34,7 +34,7 @@ Any value other than `http` falls back to mock, so a typo can never point a demo
 |---|---|
 | `npm run build` | Type-check (strict) and build to `dist/` |
 | `npm run lint` | ESLint with `typescript-eslint` and `react-hooks` |
-| `npm test` | Vitest: 55 unit and component tests |
+| `npm test` | Run the Vitest unit and component suite |
 | `npm run test:e2e` | Playwright happy path against the production build (run `npx playwright install chromium` once) |
 
 ## Architecture

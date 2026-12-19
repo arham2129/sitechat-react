@@ -12,7 +12,7 @@ Run `npm run dev` (mock mode) and open `http://localhost:5173` at desktop width,
 | 1:30–1:55 | Ask "Who founded it?". | "The pages don't say, so it refuses. That's a calm information state, not an error, and it offers the contact details it found on the site." |
 | 1:55–2:20 | Switch DevTools to 360 px. | "On a phone it's one column. After the crawl, the site summary stays pinned at the top and the composer at the bottom." |
 | 2:20–2:45 | Open `/?simulate=chat-error`, crawl, ask, then Retry. | "This is the network-error state. Retry re-sends the last question without duplicating it in the transcript." |
-| 2:45–3:00 | Open `src/api/httpClient.ts`. | "The backend contract is assumed, so this is the one file that knows it. There are 55 unit tests, an end-to-end test that also proves the demo needs no internet, and an accessibility audit in `docs/audit.md`." |
+| 2:45–3:00 | Open `src/api/httpClient.ts`. | "The backend contract is assumed, so this is the one file that knows it. There are unit and component tests, an end-to-end test that also proves the demo needs no internet, and an accessibility audit in `docs/audit.md`." |
 
 ## Questions to ask live
 
@@ -74,7 +74,7 @@ Answers are sentences copied word for word from aibitsoft.com, so they are the c
    From 768 px it's an app shell: a CSS grid with a sidebar and the chat, where only the sidebar and the conversation scroll, never the page. Below that it's one column, with a pinned site bar and composer. The e2e test has caught two page-scroll bugs (a flex basis, and absolutely positioned screen-reader text escaping its scroll box) and now asserts neither can come back.
 
 9. **How did you test it?**
-   55 Vitest tests: the reducer (every action), the SSE parser edge cases, the mock refusal threshold, the suggested questions (each must be answerable), hook races, and the Composer, RefusalNotice and BudgetPicker. One Playwright happy path also asserts no page scroll on desktop, no requests leaving localhost, and a clean console. Each invariant was proven to fail when its fix is removed.
+   Vitest coverage includes the reducer (every action), the SSE parser edge cases, the mock refusal threshold, the suggested questions (each must be answerable), hook races, and the Composer, RefusalNotice and BudgetPicker. One Playwright happy path also asserts no page scroll on desktop, no requests leaving localhost, and a clean console. Each invariant was proven to fail when its fix is removed.
 
 10. **What are the limits, and what would you do next?**
     The mock's keyword matching misses synonyms ("hiring" vs "careers"), and the API contract hasn't been verified against the real FastAPI service. Next steps: reconcile `httpClient.ts` with the backend, then add persistence, and virtualise long conversations if sessions grow.
